@@ -3,7 +3,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import prisma from '../../../lib/prisma'; // Sesuaikan path ini jika struktur folder berbeda
+import prisma from '../../../../lib/prisma'; // Sesuaikan path ini jika struktur folder berbeda
 
 // Fungsi handler POST untuk rute login
 export async function POST(request: NextRequest) {

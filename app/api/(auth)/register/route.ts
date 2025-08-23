@@ -7,7 +7,7 @@ import jwt from "jsonwebtoken";
 // karena NextResponse.cookies sudah menanganinya. Namun, jika Anda perlu membaca cookie
 // dari request, Anda bisa menggunakan req.cookies.get('nama-cookie').value atau library 'cookie'
 // untuk parsing manual jika diperlukan (jarang di App Router).
-import prisma from "../../../lib/prisma"; // Sesuaikan path ini jika struktur folder berbeda
+import prisma from "../../../../lib/prisma"; // Sesuaikan path ini jika struktur folder berbeda
 
 // Fungsi handler POST untuk rute register
 export async function POST(request: NextRequest) {

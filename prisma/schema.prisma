@@ -14,13 +14,27 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Tambahkan model Anda di sini, misalnya:
+// Model User yang sudah ada
 model User {
   id        Int      @id @default(autoincrement())
   email     String   @unique
   name      String?
-  password  String   // Tambahkan field password untuk menyimpan hash kata sandi
+  password  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  tasks     Task[]   // Relasi 1-ke-Banyak: Satu user bisa punya banyak tugas
 }
+
+// Model Task yang baru
+model Task {
+  id        Int      @id @default(autoincrement())
+  title     String
+  description String?  // Deskripsi tugas (opsional)
+  completed Boolean  @default(false) // Status selesai/belum
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    Int      // Foreign Key untuk menghubungkan ke model User
+  user      User     @relation(fields: [userId], references: [id]) // Relasi Banyak-ke-1: Banyak tugas dimiliki satu user
+}
+
 
